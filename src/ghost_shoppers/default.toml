@@ -1,0 +1,53 @@
+# Every model assumption lives here. All values are guesses, not measurements.
+# Money is in paise: 100 paise = 1 rupee.
+
+[simulation]
+shoppers = 1000
+days = 14
+
+[shoppers]
+budget_min_paise = 100_000
+budget_max_paise = 1_000_000
+sensitivity_min = 0.0
+sensitivity_max = 1.0
+fatigue_per_message_min = 0.05
+fatigue_per_message_max = 0.30
+
+[catalogue]
+categories = 5
+products_per_category = 4
+price_min_paise = 30_000
+price_max_paise = 300_000
+cost_percent = 60
+starting_stock = 30
+
+[messages]
+open_base = 0.30
+unsubscribe_base = 0.05
+fatigue_kept_per_day = 0.90
+
+[browsing]
+base = 0.10
+after_open = 0.50
+favourite_share = 0.70
+
+[buying]
+base_score = -1.5
+favourite_bonus = 0.8
+price_weight = 1.0
+
+# The first campaign is the baseline that the others are compared with.
+[[campaigns]]
+name = "No campaign"
+discount_percent = 0
+message_days = []
+
+[[campaigns]]
+name = "10% off"
+discount_percent = 10
+message_days = [1, 4, 7, 10, 13]
+
+[[campaigns]]
+name = "20% off"
+discount_percent = 20
+message_days = [1, 4, 7, 10, 13]
