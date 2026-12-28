@@ -1,6 +1,6 @@
 # Milestone 1 plan: in-memory simulator
 
-**Status:** approved on 2026-12-28. Every number is an assumption, not a
+**Status:** built, following approval on 2026-12-28. Every number is an assumption, not a
 measurement of real shoppers.
 
 ## Goal

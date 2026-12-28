@@ -1,8 +1,5 @@
 # Architecture
 
-**Implementation status:** only the command-line placeholder exists. This page
-describes the design for milestone 1, which is not built yet.
-
 ## Overview
 
 One Python process, started from the command line, holds everything in memory.
@@ -20,14 +17,31 @@ shoppers and stock ---- copied into each world
 
 ## Parts
 
-- **Config:** one file holding every model assumption, so none are hidden in
-  code.
-- **World:** its own copy of the shoppers and stock, plus one campaign. Worlds
-  never share changing state.
-- **Decision model:** a statistical model that turns a shopper's situation
-  into the probability of each action.
-- **Event:** an immutable record of one action, tagged with a `world_id`.
-- **Report:** totals calculated from events, compared across worlds.
+- **Config** (`default.toml`, `config.py`): one file holding every model
+  assumption, checked when it is loaded.
+- **Population** (`population.py`): creates the shoppers and products. The
+  arrays are read-only.
+- **Draws** (`draws.py`): one table of random numbers per decision, made before
+  any world runs. Worlds only read them.
+- **World** (`world.py`): its own copy of budgets and stock, plus one campaign.
+  Worlds never share changing state.
+- **Decision model** (`model.py`): formulas that turn a shopper's situation into
+  the chance of each action.
+- **Event** (`events.py`): an immutable record of one action, tagged with a
+  `world_id`.
+- **Report** (`report.py`): totals calculated from events, compared across
+  worlds and summarised across seeds.
+
+## One day
+
+1. On message days, subscribed shoppers get a message, open or ignore it, and
+   may unsubscribe.
+2. Shoppers may browse one product.
+3. Browsers may try to buy it. Buyers are served in a random arrival order that
+   is the same in every world. When stock runs out, the rest are recorded as
+   stockouts.
+
+The formulas are in [milestone-1-plan.md](milestone-1-plan.md).
 
 ## Rules that keep the comparison fair
 
