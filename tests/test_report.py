@@ -1,7 +1,7 @@
 from ghost_shoppers.config import Config
 from ghost_shoppers.events import Event, EventType
 from ghost_shoppers.population import create_population
-from ghost_shoppers.report import Summary, comparison, rupees, summarise
+from ghost_shoppers.report import Summary, across_seeds, comparison, rupees, summarise
 from ghost_shoppers.world import run_worlds
 
 
@@ -56,4 +56,17 @@ def test_comparison_shows_change_from_the_first_world() -> None:
     )
     assert text.splitlines()[-1].split() == (
         ["sale", "vs", "none", "+2", "-₹1", "-₹2", "+1", "+1", "+2"]
+    )
+
+
+def test_seed_summary_shows_average_range_and_gains() -> None:
+    def run(base: int, sale: int) -> dict[str, Summary]:
+        return {
+            "none": Summary(1, 0, base, 0, 0, 0),
+            "sale": Summary(1, 0, sale, 0, 0, 0),
+        }
+
+    text = across_seeds([run(10_000, 16_000), run(10_000, 8_000), run(0, 5_000)])
+    assert text.splitlines()[-1].split() == (
+        ["sale", "vs", "none", "+₹30", "-₹20", "+₹60", "2", "of", "3"]
     )

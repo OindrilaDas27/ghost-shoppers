@@ -88,3 +88,24 @@ def comparison(summaries: dict[str, Summary]) -> str:
     headers = ["World", "Orders", "Revenue", "Profit"]
     headers += ["Lost orders", "Sold out", "Unsubscribes"]
     return table(headers, totals + changes)
+
+
+def across_seeds(runs: Sequence[dict[str, Summary]]) -> str:
+    """Show how much each world's profit gap to the baseline varies by seed."""
+    baseline, *others = runs[0]
+    rows = []
+    for name in others:
+        gaps = sorted(
+            run[name].profit_paise - run[baseline].profit_paise for run in runs
+        )
+        rows.append(
+            [
+                f"{name} vs {baseline}",
+                rupees(round(sum(gaps) / len(gaps)), signed=True),
+                rupees(gaps[0], signed=True),
+                rupees(gaps[-1], signed=True),
+                f"{sum(gap > 0 for gap in gaps)} of {len(gaps)}",
+            ]
+        )
+    headers = ["Profit change", "Average", "Lowest", "Highest", "Seeds with a gain"]
+    return table(headers, rows)
