@@ -111,7 +111,9 @@ class World:
         buyers = np.flatnonzero(
             browsing & (self.draws.on_day(Decision.BUY, day) < chance)
         )
-        for shopper in buyers:
+        # The day's first arrivals are served first. Ties go to the lower number.
+        arrival = self.draws.on_day(Decision.ARRIVAL, day)
+        for shopper in buyers[np.lexsort((buyers, arrival[buyers]))]:
             self._sell(day, shopper, int(product[shopper]))
 
     def _sell(self, day: int, shopper: int, product: int) -> None:
